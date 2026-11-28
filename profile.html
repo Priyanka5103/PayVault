@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PayVault – Profile</title><link rel="stylesheet" href="css/style.css"></head><body>
+<script src="js/app.js"></script><script>
+const v = shell('profile.html','Profile','Your account details.');
+(async()=>{v.innerHTML='<div class="panel" style="max-width:480px"><form id="f">Loading…</form></div>';
+ try{const u=await getUser();
+  f.innerHTML=`<label for="n">Name</label><input id="n" value="${u.name||''}" required>
+  <label for="e">Email</label><input id="e" type="email" value="${u.email||''}" required>
+  <label for="p">Phone</label><input id="p" value="${u.phone||''}">
+  <button class="btn">Save changes</button>`;
+  f.onsubmit=async ev=>{ev.preventDefault();try{await api('/api/users/'+S.uid,{method:'PUT',body:JSON.stringify({name:n.value,email:e.value,phone:p.value})});toast('Changes saved')}catch(x){toast(x.message,false)}};
+ }catch(e){f.textContent=e.message}})();
+</script></body></html>

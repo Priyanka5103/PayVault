@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PayVault – Transactions</title><link rel="stylesheet" href="css/style.css"></head><body>
+<script src="js/app.js"></script><script>
+const v = shell('transactions.html','Transactions','Every transfer you have sent or received.');
+(async()=>{v.innerHTML='<div class="panel" id="p">Loading…</div>';
+ try{const t=await getTxns();p.innerHTML=txRows(t)}catch(e){p.innerHTML='<p>'+e.message+'</p>'}})();
+</script></body></html>
